@@ -1,0 +1,161 @@
+:root {
+  color-scheme: dark;
+  --navy: #090e25;
+  --ink: #f6f8ff;
+  --soft: #c2cbe5;
+  --muted: #9aa9ce;
+  --sky: #6dc5ff;
+  --gold: #ffcf27;
+  --line: #293458;
+  --display: "Avenir Next", Avenir, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--navy);
+  color: var(--ink);
+  font: 100%/1.6 system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse 60rem 37rem at 20% 0%, #142348, transparent 85%);
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.home { background: radial-gradient(ellipse 47rem 41rem at 74% 29%, #122c5e, transparent 85%), var(--navy) }
+.wrap { width: min(88%, 71rem); margin-inline: auto }
+main { flex: 1 }
+a { color: var(--sky); text-underline-offset: .2em }
+a:hover { color: var(--ink) }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; border-radius: .24rem }
+.skip { position: absolute; top: -8em; z-index: 1; background: var(--navy); padding: .75rem }
+.skip:focus { top: 1rem; left: 1rem }
+header nav, footer, .brand, .links, .button, .actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+header nav, footer {
+  justify-content: space-between;
+  padding-block: 1.25rem;
+  gap: .75rem;
+}
+header nav { border-bottom: 1px solid var(--line) }
+.brand {
+  gap: .7rem;
+  font: 900 1.28rem/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand img { border-radius: 23% }
+.links a, .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.links a {
+  color: var(--soft);
+  font-size: .94rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.links a[aria-current], .links a:hover { color: var(--sky) }
+.links a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .5em }
+footer { color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line) }
+h1, h2 { font-family: var(--display); color: var(--ink); text-wrap: balance }
+h1 { font-size: clamp(2.55rem, 6vw, 4.7rem); font-weight: 850; line-height: 1; letter-spacing: -.052em }
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  margin-bottom: 1.2rem;
+  color: var(--gold);
+  font: 800 .88rem/1.3 var(--mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "";
+  width: 1.45rem;
+  height: .83rem;
+  transform: skew(-24deg);
+  background: repeating-linear-gradient(to right, var(--gold) 0 5px, transparent 5px 9px);
+}
+.lead {
+  margin-top: 1.5rem;
+  color: var(--soft);
+  font-size: clamp(1.12rem, 1.7vw, 1.32rem);
+  max-width: 39ch;
+  line-height: 1.52;
+  text-wrap: pretty;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: .82rem 1.28rem;
+  background: var(--sky);
+  color: var(--navy);
+  font-weight: 800;
+  line-height: 1.25;
+  border-radius: .8rem;
+  text-decoration: none;
+}
+.button span { font-size: 1.26rem }
+.button:hover { background: #a4dbff; color: var(--navy) }
+.actions { margin-top: 2rem; font-weight: 700 }
+.actions a { display: inline-flex; align-items: center; min-height: 44px }
+.document {
+  display: grid;
+  padding-block: clamp(3.75rem, 6vw, 6rem);
+  grid-template-columns: minmax(16rem, .7fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(2rem, 7vw, 6.5rem);
+}
+.document .button { margin-top: 1.7rem }
+.address, .date { color: var(--muted); margin-top: .9rem }
+.copy { color: var(--soft); font-size: 1.09rem; line-height: 1.72; max-width: 64ch }
+.copy h2 { margin: 2.4rem 0 .65rem; font-size: 1.45rem; letter-spacing: -.028em; line-height: 1.23 }
+.copy p + p { margin-top: 1rem }
+strong { color: var(--ink); font-weight: 700 }
+@media (min-width: 54rem) and (min-height: 37rem) {
+  .intro { position: sticky; top: 3rem }
+}
+@media (max-width: 53.99rem) {
+  .document { grid-template-columns: 1fr; padding-block: 2.75rem; gap: 2.25rem }
+  .actions { justify-content: center }
+  .lead { max-width: 50ch }
+  .copy { border-top: 1px solid var(--line); padding-top: 2rem; font-size: 1.04rem }
+  .copy h2 { margin-top: 2rem; font-size: 1.32rem }
+  .document { max-width: 39rem }
+}
+@media (max-width: 34rem) {
+  .wrap { width: 90% }
+  .home footer { align-items: center }
+  header nav { padding-block: .8rem }
+  .brand { font-size: min(1rem, 4.7vw); gap: .42rem }
+  .brand img { width: 32px; height: 32px }
+  .links, .actions { gap: min(1rem, 4vw) }
+  .links a { font-size: .88rem }
+  footer { flex-direction: column-reverse; align-items: flex-start; gap: .25rem }
+}
+.home header nav { border: 0 }
+.stadium { margin: 0; width: 100%; height: clamp(15rem, 30vw, 34rem); overflow: hidden }
+.stadium img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 49% }
+.kickoff { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6%; padding: clamp(2.25rem,5vw,5rem) 0 }
+.kickoff h1 { font: italic 900 min(8.3vw,7.3rem)/.88 var(--display); letter-spacing: -.032em; text-transform: uppercase; text-shadow: 0 .045em #195697; }
+.kickoff h1 span { display: block }
+.kickoff h1 span:first-child { font-size: 1.16em }
+.kickoff h1 span:last-child { color: var(--gold); text-shadow: 0 .045em #bf580e }
+.drive h2 { font-size: clamp(1.4rem, 2.8vw, 2.15rem); letter-spacing: -.04em; line-height: 1.16 }
+.drive p { color: var(--soft); font-size: 1.1rem; margin-top: .85rem; max-width: 51ch }
+@media(max-width: 47rem) {
+  .kickoff { grid-template-columns: 1fr; gap: 2rem; max-width: 31rem }
+  .kickoff h1 { font-size: min(18vw,5.75rem) }
+  .kickoff .eyebrow { justify-content: start; font-size: .76rem }
+  .actions { justify-content: start; margin-top: 1.5rem }
+  .stadium { height: clamp(12rem, 57vw, 19rem) }
+}
